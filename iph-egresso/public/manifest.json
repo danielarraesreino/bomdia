@@ -1,0 +1,48 @@
+{
+  "name": "IPH Egresso — Monitoramento",
+  "short_name": "IPH Egresso",
+  "description": "Plataforma de acompanhamento remoto para egressos de Comunidades Terapêuticas. Gov Challenge SP 2025.",
+  "theme_color": "#1a2e4a",
+  "background_color": "#0a1628",
+  "display": "standalone",
+  "orientation": "portrait",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "lang": "pt-BR",
+  "categories": ["health", "medical"],
+  "icons": [
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/dashboard.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Dashboard do Egresso"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Check-in Diário",
+      "url": "/checkin",
+      "icons": [{ "src": "/icons/shortcut-checkin.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "CC&I",
+      "url": "/cci",
+      "icons": [{ "src": "/icons/shortcut-cci.png", "sizes": "96x96" }]
+    }
+  ]
+}
