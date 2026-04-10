@@ -1,10 +1,30 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Next.js 16 usa Turbopack por padrão.
-  // Turbopack já resolve automaticamente os módulos Node.js (fs, net, etc.)
-  // que o PouchDB precisa no browser — não é necessário fallback manual.
   turbopack: {},
+  webpack: (config, { isServer }) => {
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        fs: false,
+        net: false,
+        tls: false,
+        dns: false,
+        path: false,
+        os: false,
+        crypto: false,
+        stream: false,
+        http: false,
+        https: false,
+        zlib: false,
+        child_process: false,
+        encoding: false,
+        tty: false,
+      };
+    }
+    return config;
+  },
 };
 
 export default nextConfig;
+
