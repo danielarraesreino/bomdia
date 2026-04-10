@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IPH - Gov Challenge SP: Monitoramento Remoto e Reinserção Social
 
-## Getting Started
+🚀 **Visão Geral**
+Este projeto é uma solução tecnológica desenvolvida para o Gov Challenge SP (FAPESP/PRODESP) em parceria com o Instituto Padre Haroldo (IPH). O objetivo central é o acompanhamento remoto digitalizado de ex-residentes (egressos) de Comunidades Terapêuticas, focando na prevenção de recaídas e na mensuração da eficácia da reinserção social através de dados de telemetria e instrumentos clínicos validados.
 
-First, run the development server:
+## 🛠️ Stack Tecnológica
+A arquitetura foi projetada com foco em alta performance e acessibilidade para usuários com conectividade limitada:
+* **Backend:** Node.js
+* **Build/Performance:** Turbopack
+* **Persistência Local (Offline-First):** PouchDB, garantindo que o egresso possa registrar dados mesmo sem internet.
+* **Sincronização:** Node.js + CouchDB para integração de dados quando houver rede.
+* **Interface:** Progressive Web App (PWA) de alta responsividade.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 📊 Funcionalidades do MVP
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 1. Telemetria e Monitoramento Emocional
+* **Integração EDA:** Consumo de dados de sensores de Atividade Eletrodérmica via Bluetooth para identificar picos de estresse e gatilhos fisiológicos de fissura (craving).
+* **Check-in EMA:** Registro diário simplificado de humor e desejo de uso através de Avaliação Momentânea Ecológica.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Digitalização de Instrumentos Clínicos
+O sistema automatiza a aplicação de escalas fundamentais para o sucesso do pós-tratamento:
+* **QAEX (Questionário de Avaliação Externa):** Aplicado aos 3, 6, 9 e 12 meses pós-alta para medir moradia, emprego e vínculos.
+* **ACSP (Comportamentos e Sensações):** Identificação precoce de risco de abandono do processo de recuperação.
+* **Beck & IDATE:** Monitoramento mensal de sintomas de depressão e ansiedade.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Gestão Participativa (4ª Geração)
+* **Módulo CC&I:** Canal digital para o egresso postar suas Reivindicações, Preocupações e Questões, alimentando o círculo hermenêutico-dialético entre a equipe técnica e os usuários.
 
-## Learn More
+## 📉 Indicadores de Sucesso (KPIs)
+O projeto utiliza o modelo de Pagamento Baseado em Valor (VBP), focando no Capital de Recuperação:
+* Taxa de engajamento no app nos primeiros 90 dias.
+* Redução de readmissões hospitalares e novos acolhimentos.
+* Índice de reinserção produtiva (trabalho e renda).
 
-To learn more about Next.js, take a look at the following resources:
+## ⚖️ Governança e Ética
+* **Execução:** Instituto Padre Haroldo Rahm (IPH)
+* **Responsável Legal:** Lúcia Decot Sdoia
+* **Coordenação Técnica:** Matheus Leite Praça
+* **Supervisão Clínica:** Roberta Brait Nogueira Araújo
+* **Privacidade:** Todos os dados são protegidos por criptografia e seguem o Termo de Consentimento Livre e Esclarecido (TCLE) aprovado.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛠️ Como executar (Desenvolvimento)
+1. Clone o repositório.
+2. Instale as dependências: `npm install`
+3. Inicie o ambiente com Turbopack: `npm run dev`
+4. Sincronize o PouchDB local com o servidor (Configurar varáveis de ambiente no `.env` para apontar para o CouchDB/Node backend).
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Próximos Passos
+* [x] Implementação da interface visual institucional (Base)
+* [ ] Implementação de Telas de Login e Autenticação
+* [ ] Interface de assinatura digital para o Termo de Consentimento (TCLE).
+* [ ] Implementação da lógica de alertas baseada em picos de EDA (Node.js).
+* [ ] Dashboard de Capital de Recuperação para gestores do IPH.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> **Instituto Padre Haroldo:** Prevenção, Cuidado e Educação.
