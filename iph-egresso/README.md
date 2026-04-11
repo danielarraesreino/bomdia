@@ -23,8 +23,10 @@ O sistema automatiza a aplicação de escalas fundamentais para o sucesso do pó
 * **ACSP (Comportamentos e Sensações):** Identificação precoce de risco de abandono do processo de recuperação.
 * **Beck & IDATE:** Monitoramento mensal de sintomas de depressão e ansiedade.
 
-### 3. Gestão Participativa (4ª Geração)
-* **Módulo CC&I:** Canal digital para o egresso postar suas Reivindicações, Preocupações e Questões, alimentando o círculo hermenêutico-dialético entre a equipe técnica e os usuários.
+### 3. Comunidade Digital de Recuperação (Gestão Participativa 4G)
+* **Módulo CC&I e Feed Dialético:** O egresso atua como parceiro igualitário, combatendo o "tokenismo". O canal digital (Feed) o incentiva a postar suas Reivindicações, Preocupações e Questões via "Cards de Perspectiva", ativando um círculo hermenêutico-dialético assíncrono entre a equipe e usuários.
+* **Mecanismo de Indicação por Contraste (Follow Oposto):** Fortalecendo o Critério de Justiça, o aplicativo instiga a validação coletiva sugerindo a interação com usuários de visões divergentes. O conflito construtivo gera Autenticidade Educativa.
+* **Dashboards Compartilhados e Fóruns Transparentes:** Permite a visualização agregada de indicadores e o livre debate para a manutenção da "Comunidade como Método" dentro do ambiente digital, assegurando que negociações de valores e de regras ocorrem "em plena vista".
 
 ## 📉 Indicadores de Sucesso (KPIs)
 O projeto utiliza o modelo de Pagamento Baseado em Valor (VBP), focando no Capital de Recuperação:

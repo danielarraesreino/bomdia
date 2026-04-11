@@ -169,14 +169,17 @@ export default function DashboardPage() {
           <a href="/checkin" className="btn btn-primary btn-sm" id="dash-btn-checkin">
             ✅ Fazer check-in
           </a>
+          <a href="/cci" className="btn btn-primary btn-sm" id="dash-btn-cci" style={{ background: 'rgba(201,168,76,0.2)', borderColor: 'var(--color-gold-500)', color: 'var(--color-gold-400)' }}>
+            🌐 Comunidade
+          </a>
           <a href="/instrumentos" className="btn btn-secondary btn-sm" id="dash-btn-escalas">
             📋 Ver escalas
           </a>
           <a href="/telemetria" className="btn btn-secondary btn-sm" id="dash-btn-telemetria">
             📡 Telemetria EDA
           </a>
-          <a href="/cci" className="btn btn-secondary btn-sm" id="dash-btn-cci">
-            💬 CC&amp;I
+          <a href="/dashboard-coletivo" className="btn btn-secondary btn-sm" id="dash-btn-coletivo" style={{ gridColumn: 'span 2' }}>
+            📊 Panorama Coletivo
           </a>
         </div>
       </div>

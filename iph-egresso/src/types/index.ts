@@ -89,6 +89,15 @@ export interface RespostaIDATE {
   score_traco: number;
 }
 
+export interface ComentarioCCI {
+  _id: string;
+  autor_id: string;
+  autor_nome: string;
+  papel_autor: 'egresso' | 'clinico' | 'coordenador' | 'comunidade';
+  texto: string;
+  timestamp: string;
+}
+
 export interface ItemCCI {
   _id: string;
   _rev?: string;
@@ -100,6 +109,11 @@ export interface ItemCCI {
   status: 'novo' | 'em_analise' | 'respondido';
   resposta?: string;
   respondido_em?: string;
+  indicacao_contraste?: string;
+  // Novos campos para a Comunidade de Recuperação Digital:
+  anonimo?: boolean;
+  comentarios?: ComentarioCCI[];
+  tags?: string[];
 }
 
 export interface Usuario {

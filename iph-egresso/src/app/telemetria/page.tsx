@@ -100,6 +100,22 @@ export default function TelemetriaPage() {
         {monitorando && <span className={`badge ${pico ? 'badge-danger' : 'badge-success'}`}>{pico ? 'PICO' : 'NORMAL'}</span>}
       </div>
 
+      {pico && (
+        <div className="alert-box danger fade-in" style={{ marginBottom: '1.25rem', padding: '1.5rem', borderLeft: '4px solid #ef4444' }}>
+          <div className="alert-content" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <div>
+              <div className="alert-title" style={{ fontSize: '1.1rem', marginBottom: '0.2rem' }}>Gatilho Emocional Identificado</div>
+              <div className="alert-desc">Detectamos um pico intenso de estresse. Você quer registrar o que está sentindo no seu Diário ou na Comunidade?</div>
+            </div>
+            <div>
+              <a href="/cci" className="btn btn-primary btn-sm" style={{ background: '#ef4444', color: '#fff', border: 'none' }}>
+                ✏️ Registrar Sentimento no CC&I
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Gráfico */}
       <div className="card" style={{ marginBottom: '1rem', padding: '1rem' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>

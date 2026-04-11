@@ -28,11 +28,24 @@ export async function getDB(): Promise<PouchDB.Database> {
     auto_compaction: true,
   });
 
+  // TAREFA 1: Sincronização Automática com CouchDB (Resiliência Offline)
+  const remoteDBUrl = process.env.NEXT_PUBLIC_COUCHDB_URL || 'http://localhost:5984/iph_egresso_remote';
+  if (process.env.NEXT_PUBLIC_COUCHDB_URL) {
+    db.sync(remoteDBUrl, {
+      live: true,
+      retry: true,
+    }).on('change', (info) => {
+      console.log('[IPH DB] Sync change:', info);
+    }).on('error', (err) => {
+      console.error('[IPH DB] Sync error (offline mode active):', err);
+    });
+  }
+
   // Criar índices essenciais
   await db.createIndex({ index: { fields: ['tipo', 'egresso_id', 'timestamp'] } });
   await db.createIndex({ index: { fields: ['tipo', 'timestamp'] } });
 
-  console.log('[IPH DB] PouchDB inicializado.');
+  console.log('[IPH DB] PouchDB inicializado localmente. Pronto para Offline-First.');
   return db;
 }
 
@@ -121,13 +134,29 @@ export async function salvarItemCCI(dados: Omit<ItemCCI, '_id' | '_rev'>): Promi
   return salvar(doc);
 }
 
-export async function listarItensCCI(egresso_id: string): Promise<ItemCCI[]> {
+export async function listarItensCCI(egresso_id?: string): Promise<ItemCCI[]> {
   const db = await getDB();
+  // Se não passar id, lista de todos para o feed coletivo
+  const selector = egresso_id ? { tipo: 'item_cci', egresso_id } : { tipo: 'item_cci' };
   const result = await db.find({
-    selector: { tipo: 'item_cci', egresso_id },
+    selector,
     sort: [{ timestamp: 'desc' }],
   });
   return result.docs as ItemCCI[];
+}
+
+export async function comentarItemCCI(item_id: string, comentario: import('@/types').ComentarioCCI): Promise<ItemCCI> {
+  const db = await getDB();
+  const item = await db.get<ItemCCI>(item_id);
+  
+  if (!item.comentarios) {
+    item.comentarios = [];
+  }
+  
+  item.comentarios.push(comentario);
+  
+  const result = await db.put(item);
+  return { ...item, _rev: result.rev };
 }
 
 export async function obterEgresso(egresso_id: string): Promise<Egresso | null> {
